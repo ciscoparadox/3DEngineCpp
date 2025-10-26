@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Monitoring Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Urban Monitoring Dashboard</h1>
+      <p class="tagline">
+        Track real-time and historical insights for weather, transit, and other
+        city systems.
+      </p>
+    </header>
+
+    <main>
+      <section class="controls" aria-labelledby="controls-title">
+        <div>
+          <h2 id="controls-title">Dashboard controls</h2>
+          <div class="control-row">
+            <label for="refresh-interval">Refresh interval (minutes)</label>
+            <input
+              id="refresh-interval"
+              type="number"
+              min="1"
+              value="10"
+              aria-describedby="refresh-help"
+            />
+            <button id="apply-refresh">Apply</button>
+          </div>
+          <p id="refresh-help" class="help-text">
+            Configure how often the dashboard reloads tracker data. Automatic
+            refresh stops if the tab is inactive to conserve network usage.
+          </p>
+        </div>
+
+        <div class="control-row">
+          <label for="category-filter">Filter by category</label>
+          <select id="category-filter"></select>
+        </div>
+      </section>
+
+      <section class="cards" aria-live="polite" aria-busy="false"></section>
+
+      <section class="new-tracker" aria-labelledby="new-tracker-title">
+        <h2 id="new-tracker-title">Add a custom tracker</h2>
+        <p>
+          Extend the dashboard with additional feeds. Provide a descriptive name,
+          choose a category, and paste a URL to a JSON API endpoint. The script
+          expects the endpoint to return an object containing <code>value</code>
+          and <code>updatedAt</code> fields. Use the sample payload shown for
+          guidance.
+        </p>
+
+        <form id="tracker-form">
+          <div class="form-row">
+            <label for="tracker-name">Tracker name</label>
+            <input id="tracker-name" type="text" required />
+          </div>
+
+          <div class="form-row">
+            <label for="tracker-category">Category</label>
+            <input
+              id="tracker-category"
+              type="text"
+              placeholder="e.g., Weather, Transit, Energy"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="tracker-url">JSON endpoint</label>
+            <input
+              id="tracker-url"
+              type="url"
+              placeholder="https://example.com/api/data"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="tracker-description">Description</label>
+            <textarea
+              id="tracker-description"
+              rows="3"
+              placeholder="Optional context for the data source"
+            ></textarea>
+          </div>
+
+          <button type="submit">Add tracker</button>
+        </form>
+
+        <aside class="sample-payload" aria-label="Sample payload">
+          <h3>Sample JSON payload</h3>
+          <pre><code>{
+  "value": 72,
+  "unit": "Fahrenheit",
+  "updatedAt": "2024-05-25T13:45:00Z",
+  "details": {
+    "trend": "rising",
+    "notes": "High humidity expected in the afternoon"
+  }
+}</code></pre>
+          <p>
+            Custom renderers can be defined in <code>app.js</code> to map unique
+            payloads into dashboard cards. Explore the <code>customRender</code>
+            option in the default data sources for reference.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <article class="card">
+        <header>
+          <div>
+            <h3 class="card-title"></h3>
+            <p class="card-location"></p>
+          </div>
+          <span class="card-category"></span>
+        </header>
+        <div class="card-body"></div>
+        <footer>
+          <time class="card-updated" datetime=""></time>
+          <button class="card-refresh" type="button">Refresh</button>
+        </footer>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
